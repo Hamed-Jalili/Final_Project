@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>register</title>
+</head>
+<body>
+    <form method="post" th:action="@{/register}" th:object="${user}">
+        <input type="text" name="name" placeholder="نام" th:field="*{name}">
+        <p th:if="${#fields.errors('name')}" th:errors="*{name}"></p>
+        <hr>
+        <input type="text" name="family" placeholder="نام خانوادگی" th:field="*{family}">
+        <hr>
+        <input type="number" name="phone" placeholder="شماره موبایل" th:field="*{phone}">
+        <hr>
+        <input type="email" name="email" placeholder="ایمیل" th:field="*{email}">
+        <p th:if="${emailStatus == 'duplicate'}">ایمیل وارد شده تکرار است</p>
+        <hr>
+        <input type="password" name="password" placeholder="رمز" th:field="*{password}">
+        <hr>
+        <button type="submit">ثبت</button>
+    </form>
+</body>
+</html>

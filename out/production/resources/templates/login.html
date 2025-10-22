@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>login</title>
+</head>
+<body>
+    <form method="post" th:action="@{/login}">
+        <input type="email" placeholder="ایمیل" name="email">
+        <p th:if="${email == 'not found'}">کاربری با این ایمیل وجود ندارد</p>
+        <hr>
+        <input type="password" placeholder="رمز" name="password">
+        <p th:if="${password == 'false'}">پسورد اشتباه است</p>
+        <button type="submit">ورود</button>
+    </form>
+</body>
+</html>

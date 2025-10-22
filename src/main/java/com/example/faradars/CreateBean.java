@@ -1,0 +1,14 @@
+package com.example.faradars;
+
+import com.example.faradars.domain.User;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class CreateBean {
+
+    @Bean
+    public User getUser(){
+        return new User();
+    }
+}
